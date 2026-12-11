@@ -10,3 +10,6 @@
 [submodule "external/AntTweakBar"]
 	path = external/AntTweakBar
 	url = https://github.com/tschw/AntTweakBar
+[submodule "external/imgui"]
+	path = external/imgui
+	url = https://github.com/ocornut/imgui/
