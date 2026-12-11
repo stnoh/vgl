@@ -19,24 +19,6 @@ add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/external/glfw)
 set(USE_GLU ON CACHE BOOL "" FORCE) ## use GLU for compatibility
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/external/glew-cmake)
 
-## AntTweakBar
-set(ATB_GUIRENDERER_USE_LEGACY_GL ON CACHE BOOL "" FORCE)
-#set(ATB_GUIRENDERER_USE_CORE_GL OFF CACHE BOOL "" FORCE)
-#set(ATB_GUIRENDERER_USE_D3D11 OFF CACHE BOOL "" FORCE)
-#set(ATB_GUIRENDERER_USE_D3D10 OFF CACHE BOOL "" FORCE)
-#set(ATB_GUIRENDERER_USE_D3D9 OFF CACHE BOOL "" FORCE)
-set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
-
-#set(ATB_EVENT_HANDLER_GLFW OFF CACHE BOOL "" FORCE)
-set(ATB_EVENT_HANDLER_GLFW3 ON CACHE BOOL "" FORCE)
-#set(ATB_EVENT_HANDLER_GLUT OFF CACHE BOOL "" FORCE)
-#set(ATB_EVENT_HANDLER_SDL12 OFF CACHE BOOL "" FORCE)
-#set(ATB_EVENT_HANDLER_SDL13 OFF CACHE BOOL "" FORCE)
-#set(ATB_EVENT_HANDLER_SDL20 OFF CACHE BOOL "" FORCE)
-#set(ATB_EVENT_HANDLER_SFML OFF CACHE BOOL "" FORCE)
-
-add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/external/AntTweakBar)
-
 
 ###############################################################################
 # Main library (vgl)
@@ -73,14 +55,37 @@ file(GLOB
 add_library(tinyfd STATIC ${header_tinyfd} ${source_tinyfd})
 
 
+###############################################################################
+# external library (imgui)
+###############################################################################
+set(IMGUI_DIR ${CMAKE_CURRENT_SOURCE_DIR}/external/imgui)
+
+project ("imgui" LANGUAGES C)
+
+add_library(imgui STATIC 
+	${IMGUI_DIR}/imgui.cpp
+    ${IMGUI_DIR}/imgui_draw.cpp
+    ${IMGUI_DIR}/imgui_tables.cpp
+    ${IMGUI_DIR}/imgui_widgets.cpp
+    ${IMGUI_DIR}/backends/imgui_impl_glfw.cpp
+    ${IMGUI_DIR}/backends/imgui_impl_opengl3.cpp
+)
+
+target_include_directories(imgui PUBLIC
+  ${CMAKE_CURRENT_SOURCE_DIR}/external/glfw/include
+  ${IMGUI_DIR}
+  ${IMGUI_DIR}/backends
+)
+
+
 ## add headers
 target_include_directories(vgl PUBLIC
   ${CMAKE_CURRENT_SOURCE_DIR}/include
   ${CMAKE_CURRENT_SOURCE_DIR}/external/glm
   ${CMAKE_CURRENT_SOURCE_DIR}/external/glfw/include
   ${CMAKE_CURRENT_SOURCE_DIR}/external/glew-cmake/include
-  ${CMAKE_CURRENT_SOURCE_DIR}/external/AntTweakBar/TweakBar/include
   ${CMAKE_CURRENT_SOURCE_DIR}/external/tinyfd
+  ${IMGUI_DIR}
   ${CMAKE_CURRENT_SOURCE_DIR}/external/stb
 )
 
@@ -89,39 +94,32 @@ target_link_libraries(vgl
   OpenGL::GLU
   libglew_static
   glfw
-  AntTweakBar
   tinyfd
+  imgui
   $<$<PLATFORM_ID:Linux>:X11> ## add X11 subsystem for Linux
 )
-
-
-## suppress some known warnings (for Windows)
-if(WIN32)
-target_compile_options(AntTweakBar PRIVATE "/wd4068") ## AntTweakBar-related warnings
-target_compile_options(AntTweakBar PRIVATE "/wd4302") ## AntTweakBar-related warnings
-endif()
 
 
 ##############################################################################
 # Sub-directories: add new project as subdirectory
 ##############################################################################
-add_subdirectory(apps/app101)
-add_subdirectory(apps/app102)
-add_subdirectory(apps/app103)
-add_subdirectory(apps/app104)
-add_subdirectory(apps/app105)
-add_subdirectory(apps/app106)
-add_subdirectory(apps/app107)
-add_subdirectory(apps/app108)
+#add_subdirectory(apps/app101)
+#add_subdirectory(apps/app102)
+#add_subdirectory(apps/app103)
+#add_subdirectory(apps/app104)
+#add_subdirectory(apps/app105)
+#add_subdirectory(apps/app106)
+#add_subdirectory(apps/app107)
+#add_subdirectory(apps/app108)
 
-add_subdirectory(apps/app201)
-add_subdirectory(apps/app202)
-add_subdirectory(apps/app203)
+#add_subdirectory(apps/app201)
+#add_subdirectory(apps/app202)
+#add_subdirectory(apps/app203)
 
-add_subdirectory(apps/app301)
-add_subdirectory(apps/app302)
+#add_subdirectory(apps/app301)
+#add_subdirectory(apps/app302)
 #add_subdirectory(apps/app303)
-add_subdirectory(apps/app304)
+#add_subdirectory(apps/app304)
 
-add_subdirectory(apps/app401)
-add_subdirectory(apps/app402)
+#add_subdirectory(apps/app401)
+#add_subdirectory(apps/app402)
